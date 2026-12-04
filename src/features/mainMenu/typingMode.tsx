@@ -2,7 +2,7 @@ import { Button } from "#components/ui/button"
 import { Input } from "#components/ui/input"
 import { useEffect, useState } from "react"
 
-const PlayNow = ({ tes, close, kanas }) => {
+const TypingMode = ({ tes, close, kanas }) => {
   const KanaItem = kanas
 
   const defaultPlayingPage = "top-0 left-0 w-screen bg-white h-screen z-50"
@@ -77,4 +77,4 @@ const PlayNow = ({ tes, close, kanas }) => {
   )
 }
 
-export default PlayNow
+export default TypingMode

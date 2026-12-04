@@ -2,11 +2,11 @@ import { useState } from "react"
 import { hiraganaDatabase } from "../../data/kanaDatabase"
 import CharCard from "./components/charCard"
 import { Button } from "#components/ui/button"
-import PlayNow from "./play"
+import TypingMode from "./typingMode"
 
 const PickhiraganaChar = () => {
 
-  const [selectedKanas, setSelectedKanas] = useState([])
+  const [selectedKanas, setSelectedKanas] = useState<Array<{ id: any; char: any; romaji: any }>>([])
   const [play, setPlay] = useState(false)
 
 
@@ -51,12 +51,12 @@ const PickhiraganaChar = () => {
       </div>
       <div className="flex w-full pt-10 gap-5 items-center"></div>
       <div>
-        <Button className={""} onClick={() => setPlay(play ? false : true)}>Play</Button>
+        <Button className={"disabled:cursor-not-allowed disabled:pointer-events-auto cursor-pointer"} disabled={selectedKanas.length < 2 ? true : false} onClick={() => setPlay(play ? false : true)}>Play</Button>
         {
           play ?
-          <PlayNow tes={play ? "fixed" : "hidden"} close={() => setPlay(false)} kanas={selectedKanas} />
-          :
-          null
+            <TypingMode tes={play ? "fixed" : "hidden"} close={() => setPlay(false)} kanas={selectedKanas} />
+            :
+            null
         }
       </div>
     </div>
