@@ -54,7 +54,7 @@ const PickhiraganaChar = () => {
         <Button className={"disabled:cursor-not-allowed disabled:pointer-events-auto cursor-pointer"} disabled={selectedKanas.length < 2 ? true : false} onClick={() => setPlay(play ? false : true)}>Play</Button>
         {
           play ?
-            <TypingMode tes={play ? "fixed" : "hidden"} close={() => setPlay(false)} kanas={selectedKanas} />
+            <TypingMode typingMode={play ? "fixed" : "hidden"} close={() => setPlay(false)} kanas={selectedKanas} />
             :
             null
         }
